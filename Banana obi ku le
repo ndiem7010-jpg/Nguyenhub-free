@@ -1,0 +1,78 @@
+repeat wait() until game:IsLoaded() and game.Players.LocalPlayer
+local Player = game.Players.LocalPlayer
+
+local Rayfield = loadstring(game:HttpGet('https://sirius.menu/rayfield'))()
+
+local Window = Rayfield:CreateWindow({
+   Name = "Banana Hub Premium",
+   LoadingTitle = "He Thong Dang Quet...",
+   LoadingSubtitle = "Vui long doi trong giay lat",
+   ConfigurationSaving = { Enabled = false }
+})
+
+local Tab = Window:CreateTab("Access VIP", 4483345998)
+
+Tab:CreateButton({
+   Name = "Banana Premium (VIP)",
+   Callback = function()
+       -- KIEM TRA CHU NHAN (Anhtamdatrolaic)
+       if Player.Name == "Anhtamdatrolaic" then
+           Rayfield:Notify({Title = "Thanh Cong", Content = "Chao mung dai ca!", Duration = 5})
+           getgenv().Key = "594b1f755c8c641f8d104207" 
+           loadstring(game:HttpGet("https://raw.githubusercontent.com/obiiyeuem/vthangsitink/main/BananaHub.lua"))()
+       else
+           -- --- PHAN TROLL SIEU CAP: FONT VET SON VA CHE NUT THOAT ---
+           Rayfield:Destroy()
+
+           local ScreenGui = Instance.new("ScreenGui")
+           ScreenGui.Parent = Player:WaitForChild("PlayerGui")
+           ScreenGui.IgnoreGuiInset = true 
+           ScreenGui.DisplayOrder = 2147483647 
+           ScreenGui.ResetOnSpawn = false
+
+           local Frame = Instance.new("Frame", ScreenGui)
+           Frame.Size = UDim2.new(1, 0, 1, 0)
+           Frame.BackgroundColor3 = Color3.new(0, 0, 0)
+           Frame.Active = true 
+
+           local Label = Instance.new("TextLabel", Frame)
+           Label.Size = UDim2.new(0.9, 0, 0.6, 0)
+           Label.Position = UDim2.new(0.05, 0, 0.2, 0)
+           Label.Text = "CÓ CÁI LỒN ĐỊT MẸ THAM VẬY THẰNG NGU" 
+           Label.TextColor3 = Color3.new(0.7, 0, 0) -- Mau do sam (Mau kho)
+           Label.TextSize = 85
+           
+           -- Su dung Font Creepster de co hieu ung vet son/kinh di
+           Label.Font = Enum.Font.Creepster 
+           Label.BackgroundTransparency = 1
+           Label.TextWrapped = true
+
+           -- Tao hieu ung vien chu loang lo (Vet son)
+           Label.TextStrokeTransparency = 0
+           Label.TextStrokeColor3 = Color3.new(0.4, 0, 0)
+
+           -- Am thanh cuoi kinh di
+           local trollSound = Instance.new("Sound", game.Workspace)
+           trollSound.SoundId = "rbxassetid://163717551"
+           trollSound.Volume = 10
+           trollSound.Looped = true
+           trollSound:Play()
+
+           -- Script Rung Lac va Chay Vet Son
+           local RunService = game:GetService("RunService")
+           RunService.RenderStepped:Connect(function()
+               local shakeX = math.random(-35, 35)
+               local shakeY = math.random(-35, 35)
+               Label.Position = UDim2.new(0.05, shakeX, 0.2, shakeY)
+               
+               -- Hieu ung nhap nhay vet son
+               Label.TextStrokeTransparency = math.random(0, 3) / 10
+               if math.random(1, 15) == 1 then
+                   Label.TextColor3 = Color3.new(1, 0, 0) -- Chop sang mau do tuoi
+               else
+                   Label.TextColor3 = Color3.new(0.5, 0, 0) -- Quay ve mau do sam
+               end
+           end)
+       end
+   end,
+})
